@@ -7,6 +7,7 @@
 
 RepuTix is a revolutionary decentralized event management platform that combines blockchain technology with AI-powered reputation scoring. Built on the Algorand blockchain, RepuTix enables transparent, trust-based event management while rewarding active community participation through an intelligent reputation system.
 
+## DEMO VIDEO : https://youtu.be/CJaZkvkEcW4
 ## LIVE DEMO : https://reputix.vercel.app
 
 ## 🌟 Key Features
