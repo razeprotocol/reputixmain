@@ -1,0 +1,220 @@
+{
+    "name": "AIReputationContract",
+    "structs": {},
+    "methods": [
+        {
+            "name": "createApplication",
+            "args": [],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [
+                    "NoOp"
+                ],
+                "call": []
+            },
+            "readonly": false,
+            "desc": "Initialize the application",
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "updateReputation",
+            "args": [
+                {
+                    "type": "account",
+                    "name": "subjectAddr",
+                    "desc": "The subject address to set as featured"
+                },
+                {
+                    "type": "uint64",
+                    "name": "score",
+                    "desc": "The reputation score (uint64)"
+                }
+            ],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "desc": "Update the reputation for the featured subject.\nOnly the admin can set or update the featured subject and its reputation.",
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "getReputation",
+            "args": [],
+            "returns": {
+                "type": "uint64"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "desc": "Get the featured subject reputation score",
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "deleteApplication",
+            "args": [],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "DeleteApplication"
+                ]
+            },
+            "readonly": false,
+            "desc": "Delete application: only admin",
+            "events": [],
+            "recommendations": {}
+        }
+    ],
+    "arcs": [
+        22,
+        28
+    ],
+    "desc": "AI Reputation Contract\n- Deployer/admin sets initial parameters at creation\n- Tracks reputations for subjects (by address) using a simple mapping via global state keys (limited)\n- Provides methods to create the application, update a subject's reputation, and read reputation\n\nNote: This simplified example stores a single \"featured\" subject in global state.\nProduction systems should use boxes or more advanced indexing to store many entries.",
+    "networks": {},
+    "state": {
+        "schema": {
+            "global": {
+                "ints": 2,
+                "bytes": 2
+            },
+            "local": {
+                "ints": 0,
+                "bytes": 0
+            }
+        },
+        "keys": {
+            "global": {
+                "admin": {
+                    "keyType": "AVMString",
+                    "valueType": "address",
+                    "key": "YWRtaW4=",
+                    "desc": "Contract admin (deployer)"
+                },
+                "updateCounter": {
+                    "keyType": "AVMString",
+                    "valueType": "AVMUint64",
+                    "key": "dXBkYXRlQ291bnRlcg==",
+                    "desc": "Counter for updates"
+                },
+                "subject": {
+                    "keyType": "AVMString",
+                    "valueType": "address",
+                    "key": "c3ViamVjdA==",
+                    "desc": "Featured subject address (for demo)"
+                },
+                "reputation": {
+                    "keyType": "AVMString",
+                    "valueType": "AVMUint64",
+                    "key": "cmVwdXRhdGlvbg==",
+                    "desc": "Reputation score for the featured subject"
+                }
+            },
+            "local": {},
+            "box": {}
+        },
+        "maps": {
+            "global": {},
+            "local": {},
+            "box": {}
+        }
+    },
+    "bareActions": {
+        "create": [],
+        "call": []
+    },
+    "sourceInfo": {
+        "approval": {
+            "sourceInfo": [
+                {
+                    "pc": [
+                        85
+                    ],
+                    "errorMessage": "OnCompletion is not DeleteApplication"
+                },
+                {
+                    "pc": [
+                        97,
+                        119,
+                        141
+                    ],
+                    "errorMessage": "OnCompletion is not NoOp"
+                },
+                {
+                    "pc": [
+                        208
+                    ],
+                    "errorMessage": "Only admin can delete the application"
+                },
+                {
+                    "pc": [
+                        169
+                    ],
+                    "errorMessage": "Only admin can update reputations"
+                },
+                {
+                    "pc": [
+                        145
+                    ],
+                    "errorMessage": "can only call when creating"
+                },
+                {
+                    "pc": [
+                        88,
+                        100,
+                        122
+                    ],
+                    "errorMessage": "can only call when not creating"
+                },
+                {
+                    "pc": [
+                        167,
+                        189,
+                        199,
+                        206
+                    ],
+                    "errorMessage": "check GlobalState exists"
+                }
+            ],
+            "pcOffsetMethod": "none"
+        },
+        "clear": {
+            "sourceInfo": [],
+            "pcOffsetMethod": "none"
+        }
+    },
+    "source": {
+        "approval": "I3ByYWdtYSB2ZXJzaW9uIDEwCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCgovLyBAYWxnb3JhbmRmb3VuZGF0aW9uL2FsZ29yYW5kLXR5cGVzY3JpcHQvYXJjNC9pbmRleC5kLnRzOjpDb250cmFjdC5hcHByb3ZhbFByb2dyYW0oKSAtPiB1aW50NjQ6Cm1haW46CiAgICBpbnRjYmxvY2sgMCAxCiAgICBieXRlY2Jsb2NrICJhZG1pbiIgInVwZGF0ZUNvdW50ZXIiICJyZXB1dGF0aW9uIgogICAgLy8gc21hcnRfY29udHJhY3RzL2FpX3JlcHV0YXRpb25fY29udHJhY3QvY29udHJhY3QuYWxnby50czoxMgogICAgLy8gZXhwb3J0IGNsYXNzIEFJUmVwdXRhdGlvbkNvbnRyYWN0IGV4dGVuZHMgQ29udHJhY3QgewogICAgdHhuIE51bUFwcEFyZ3MKICAgIGJ6IG1haW5fYWZ0ZXJfaWZfZWxzZUAxMAogICAgcHVzaGJ5dGVzcyAweGI4NDQ3YjM2IDB4NWU2N2M2YWYgMHhkNzQwNWRiZiAweDI0ODdjMzJjIC8vIG1ldGhvZCAiY3JlYXRlQXBwbGljYXRpb24oKXZvaWQiLCBtZXRob2QgInVwZGF0ZVJlcHV0YXRpb24oYWNjb3VudCx1aW50NjQpdm9pZCIsIG1ldGhvZCAiZ2V0UmVwdXRhdGlvbigpdWludDY0IiwgbWV0aG9kICJkZWxldGVBcHBsaWNhdGlvbigpdm9pZCIKICAgIHR4bmEgQXBwbGljYXRpb25BcmdzIDAKICAgIG1hdGNoIG1haW5fY3JlYXRlQXBwbGljYXRpb25fcm91dGVAMyBtYWluX3VwZGF0ZVJlcHV0YXRpb25fcm91dGVANCBtYWluX2dldFJlcHV0YXRpb25fcm91dGVANSBtYWluX2RlbGV0ZUFwcGxpY2F0aW9uX3JvdXRlQDYKCm1haW5fYWZ0ZXJfaWZfZWxzZUAxMDoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6MTIKICAgIC8vIGV4cG9ydCBjbGFzcyBBSVJlcHV0YXRpb25Db250cmFjdCBleHRlbmRzIENvbnRyYWN0IHsKICAgIGludGNfMCAvLyAwCiAgICByZXR1cm4KCm1haW5fZGVsZXRlQXBwbGljYXRpb25fcm91dGVANjoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6NjMKICAgIC8vIGRlbGV0ZUFwcGxpY2F0aW9uKCk6IHZvaWQgewogICAgdHhuIE9uQ29tcGxldGlvbgogICAgcHVzaGludCA1IC8vIERlbGV0ZUFwcGxpY2F0aW9uCiAgICA9PQogICAgYXNzZXJ0IC8vIE9uQ29tcGxldGlvbiBpcyBub3QgRGVsZXRlQXBwbGljYXRpb24KICAgIHR4biBBcHBsaWNhdGlvbklECiAgICBhc3NlcnQgLy8gY2FuIG9ubHkgY2FsbCB3aGVuIG5vdCBjcmVhdGluZwogICAgY2FsbHN1YiBkZWxldGVBcHBsaWNhdGlvbgogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKbWFpbl9nZXRSZXB1dGF0aW9uX3JvdXRlQDU6CiAgICAvLyBzbWFydF9jb250cmFjdHMvYWlfcmVwdXRhdGlvbl9jb250cmFjdC9jb250cmFjdC5hbGdvLnRzOjU4CiAgICAvLyBnZXRSZXB1dGF0aW9uKCk6IHVpbnQ2NCB7CiAgICB0eG4gT25Db21wbGV0aW9uCiAgICAhCiAgICBhc3NlcnQgLy8gT25Db21wbGV0aW9uIGlzIG5vdCBOb09wCiAgICB0eG4gQXBwbGljYXRpb25JRAogICAgYXNzZXJ0IC8vIGNhbiBvbmx5IGNhbGwgd2hlbiBub3QgY3JlYXRpbmcKICAgIGNhbGxzdWIgZ2V0UmVwdXRhdGlvbgogICAgaXRvYgogICAgcHVzaGJ5dGVzIDB4MTUxZjdjNzUKICAgIHN3YXAKICAgIGNvbmNhdAogICAgbG9nCiAgICBpbnRjXzEgLy8gMQogICAgcmV0dXJuCgptYWluX3VwZGF0ZVJlcHV0YXRpb25fcm91dGVANDoKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6MzgKICAgIC8vIHVwZGF0ZVJlcHV0YXRpb24oc3ViamVjdEFkZHI6IEFjY291bnQsIHNjb3JlOiB1aW50NjQpOiB2b2lkIHsKICAgIHR4biBPbkNvbXBsZXRpb24KICAgICEKICAgIGFzc2VydCAvLyBPbkNvbXBsZXRpb24gaXMgbm90IE5vT3AKICAgIHR4biBBcHBsaWNhdGlvbklECiAgICBhc3NlcnQgLy8gY2FuIG9ubHkgY2FsbCB3aGVuIG5vdCBjcmVhdGluZwogICAgLy8gc21hcnRfY29udHJhY3RzL2FpX3JlcHV0YXRpb25fY29udHJhY3QvY29udHJhY3QuYWxnby50czoxMgogICAgLy8gZXhwb3J0IGNsYXNzIEFJUmVwdXRhdGlvbkNvbnRyYWN0IGV4dGVuZHMgQ29udHJhY3QgewogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMQogICAgYnRvaQogICAgdHhuYXMgQWNjb3VudHMKICAgIHR4bmEgQXBwbGljYXRpb25BcmdzIDIKICAgIGJ0b2kKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6MzgKICAgIC8vIHVwZGF0ZVJlcHV0YXRpb24oc3ViamVjdEFkZHI6IEFjY291bnQsIHNjb3JlOiB1aW50NjQpOiB2b2lkIHsKICAgIGNhbGxzdWIgdXBkYXRlUmVwdXRhdGlvbgogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKbWFpbl9jcmVhdGVBcHBsaWNhdGlvbl9yb3V0ZUAzOgogICAgLy8gc21hcnRfY29udHJhY3RzL2FpX3JlcHV0YXRpb25fY29udHJhY3QvY29udHJhY3QuYWxnby50czoyNgogICAgLy8gY3JlYXRlQXBwbGljYXRpb24oKTogdm9pZCB7CiAgICB0eG4gT25Db21wbGV0aW9uCiAgICAhCiAgICBhc3NlcnQgLy8gT25Db21wbGV0aW9uIGlzIG5vdCBOb09wCiAgICB0eG4gQXBwbGljYXRpb25JRAogICAgIQogICAgYXNzZXJ0IC8vIGNhbiBvbmx5IGNhbGwgd2hlbiBjcmVhdGluZwogICAgY2FsbHN1YiBjcmVhdGVBcHBsaWNhdGlvbgogICAgaW50Y18xIC8vIDEKICAgIHJldHVybgoKCi8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6OkFJUmVwdXRhdGlvbkNvbnRyYWN0LmNyZWF0ZUFwcGxpY2F0aW9uKCkgLT4gdm9pZDoKY3JlYXRlQXBwbGljYXRpb246CiAgICAvLyBzbWFydF9jb250cmFjdHMvYWlfcmVwdXRhdGlvbl9jb250cmFjdC9jb250cmFjdC5hbGdvLnRzOjE0CiAgICAvLyBhZG1pbiA9IEdsb2JhbFN0YXRlPEFjY291bnQ+KCk7CiAgICBieXRlY18wIC8vICJhZG1pbiIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6MjcKICAgIC8vIHRoaXMuYWRtaW4udmFsdWUgPSBUeG4uc2VuZGVyOwogICAgdHhuIFNlbmRlcgogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6MTcKICAgIC8vIHVwZGF0ZUNvdW50ZXIgPSBHbG9iYWxTdGF0ZTx1aW50NjQ+KCk7CiAgICBieXRlY18xIC8vICJ1cGRhdGVDb3VudGVyIgogICAgLy8gc21hcnRfY29udHJhY3RzL2FpX3JlcHV0YXRpb25fY29udHJhY3QvY29udHJhY3QuYWxnby50czoyOAogICAgLy8gdGhpcy51cGRhdGVDb3VudGVyLnZhbHVlID0gMDsKICAgIGludGNfMCAvLyAwCiAgICBhcHBfZ2xvYmFsX3B1dAogICAgcmV0c3ViCgoKLy8gc21hcnRfY29udHJhY3RzL2FpX3JlcHV0YXRpb25fY29udHJhY3QvY29udHJhY3QuYWxnby50czo6QUlSZXB1dGF0aW9uQ29udHJhY3QudXBkYXRlUmVwdXRhdGlvbihzdWJqZWN0QWRkcjogYnl0ZXMsIHNjb3JlOiB1aW50NjQpIC0+IHZvaWQ6CnVwZGF0ZVJlcHV0YXRpb246CiAgICAvLyBzbWFydF9jb250cmFjdHMvYWlfcmVwdXRhdGlvbl9jb250cmFjdC9jb250cmFjdC5hbGdvLnRzOjM4CiAgICAvLyB1cGRhdGVSZXB1dGF0aW9uKHN1YmplY3RBZGRyOiBBY2NvdW50LCBzY29yZTogdWludDY0KTogdm9pZCB7CiAgICBwcm90byAyIDAKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6NDAKICAgIC8vIGFzc2VydChUeG4uc2VuZGVyID09PSB0aGlzLmFkbWluLnZhbHVlLCAiT25seSBhZG1pbiBjYW4gdXBkYXRlIHJlcHV0YXRpb25zIik7CiAgICB0eG4gU2VuZGVyCiAgICAvLyBzbWFydF9jb250cmFjdHMvYWlfcmVwdXRhdGlvbl9jb250cmFjdC9jb250cmFjdC5hbGdvLnRzOjE0CiAgICAvLyBhZG1pbiA9IEdsb2JhbFN0YXRlPEFjY291bnQ+KCk7CiAgICBpbnRjXzAgLy8gMAogICAgYnl0ZWNfMCAvLyAiYWRtaW4iCiAgICBhcHBfZ2xvYmFsX2dldF9leAogICAgYXNzZXJ0IC8vIGNoZWNrIEdsb2JhbFN0YXRlIGV4aXN0cwogICAgLy8gc21hcnRfY29udHJhY3RzL2FpX3JlcHV0YXRpb25fY29udHJhY3QvY29udHJhY3QuYWxnby50czo0MAogICAgLy8gYXNzZXJ0KFR4bi5zZW5kZXIgPT09IHRoaXMuYWRtaW4udmFsdWUsICJPbmx5IGFkbWluIGNhbiB1cGRhdGUgcmVwdXRhdGlvbnMiKTsKICAgID09CiAgICBhc3NlcnQgLy8gT25seSBhZG1pbiBjYW4gdXBkYXRlIHJlcHV0YXRpb25zCiAgICAvLyBzbWFydF9jb250cmFjdHMvYWlfcmVwdXRhdGlvbl9jb250cmFjdC9jb250cmFjdC5hbGdvLnRzOjIwCiAgICAvLyBzdWJqZWN0ID0gR2xvYmFsU3RhdGU8QWNjb3VudD4oKTsKICAgIHB1c2hieXRlcyAic3ViamVjdCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6NDMKICAgIC8vIHRoaXMuc3ViamVjdC52YWx1ZSA9IHN1YmplY3RBZGRyOwogICAgZnJhbWVfZGlnIC0yCiAgICBhcHBfZ2xvYmFsX3B1dAogICAgLy8gc21hcnRfY29udHJhY3RzL2FpX3JlcHV0YXRpb25fY29udHJhY3QvY29udHJhY3QuYWxnby50czoyMwogICAgLy8gcmVwdXRhdGlvbiA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oKTsKICAgIGJ5dGVjXzIgLy8gInJlcHV0YXRpb24iCiAgICAvLyBzbWFydF9jb250cmFjdHMvYWlfcmVwdXRhdGlvbl9jb250cmFjdC9jb250cmFjdC5hbGdvLnRzOjQ0CiAgICAvLyB0aGlzLnJlcHV0YXRpb24udmFsdWUgPSBzY29yZTsKICAgIGZyYW1lX2RpZyAtMQogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6MTcKICAgIC8vIHVwZGF0ZUNvdW50ZXIgPSBHbG9iYWxTdGF0ZTx1aW50NjQ+KCk7CiAgICBpbnRjXzAgLy8gMAogICAgYnl0ZWNfMSAvLyAidXBkYXRlQ291bnRlciIKICAgIGFwcF9nbG9iYWxfZ2V0X2V4CiAgICBhc3NlcnQgLy8gY2hlY2sgR2xvYmFsU3RhdGUgZXhpc3RzCiAgICAvLyBzbWFydF9jb250cmFjdHMvYWlfcmVwdXRhdGlvbl9jb250cmFjdC9jb250cmFjdC5hbGdvLnRzOjQ3CiAgICAvLyB0aGlzLnVwZGF0ZUNvdW50ZXIudmFsdWUgPSB0aGlzLnVwZGF0ZUNvdW50ZXIudmFsdWUgKyAxOwogICAgaW50Y18xIC8vIDEKICAgICsKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6MTcKICAgIC8vIHVwZGF0ZUNvdW50ZXIgPSBHbG9iYWxTdGF0ZTx1aW50NjQ+KCk7CiAgICBieXRlY18xIC8vICJ1cGRhdGVDb3VudGVyIgogICAgLy8gc21hcnRfY29udHJhY3RzL2FpX3JlcHV0YXRpb25fY29udHJhY3QvY29udHJhY3QuYWxnby50czo0NwogICAgLy8gdGhpcy51cGRhdGVDb3VudGVyLnZhbHVlID0gdGhpcy51cGRhdGVDb3VudGVyLnZhbHVlICsgMTsKICAgIHN3YXAKICAgIGFwcF9nbG9iYWxfcHV0CiAgICByZXRzdWIKCgovLyBzbWFydF9jb250cmFjdHMvYWlfcmVwdXRhdGlvbl9jb250cmFjdC9jb250cmFjdC5hbGdvLnRzOjpBSVJlcHV0YXRpb25Db250cmFjdC5nZXRSZXB1dGF0aW9uKCkgLT4gdWludDY0OgpnZXRSZXB1dGF0aW9uOgogICAgLy8gc21hcnRfY29udHJhY3RzL2FpX3JlcHV0YXRpb25fY29udHJhY3QvY29udHJhY3QuYWxnby50czoyMwogICAgLy8gcmVwdXRhdGlvbiA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oKTsKICAgIGludGNfMCAvLyAwCiAgICBieXRlY18yIC8vICJyZXB1dGF0aW9uIgogICAgYXBwX2dsb2JhbF9nZXRfZXgKICAgIGFzc2VydCAvLyBjaGVjayBHbG9iYWxTdGF0ZSBleGlzdHMKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9haV9yZXB1dGF0aW9uX2NvbnRyYWN0L2NvbnRyYWN0LmFsZ28udHM6NTkKICAgIC8vIHJldHVybiB0aGlzLnJlcHV0YXRpb24udmFsdWU7CiAgICByZXRzdWIKCgovLyBzbWFydF9jb250cmFjdHMvYWlfcmVwdXRhdGlvbl9jb250cmFjdC9jb250cmFjdC5hbGdvLnRzOjpBSVJlcHV0YXRpb25Db250cmFjdC5kZWxldGVBcHBsaWNhdGlvbigpIC0+IHZvaWQ6CmRlbGV0ZUFwcGxpY2F0aW9uOgogICAgLy8gc21hcnRfY29udHJhY3RzL2FpX3JlcHV0YXRpb25fY29udHJhY3QvY29udHJhY3QuYWxnby50czo2NAogICAgLy8gYXNzZXJ0KFR4bi5zZW5kZXIgPT09IHRoaXMuYWRtaW4udmFsdWUsICJPbmx5IGFkbWluIGNhbiBkZWxldGUgdGhlIGFwcGxpY2F0aW9uIik7CiAgICB0eG4gU2VuZGVyCiAgICAvLyBzbWFydF9jb250cmFjdHMvYWlfcmVwdXRhdGlvbl9jb250cmFjdC9jb250cmFjdC5hbGdvLnRzOjE0CiAgICAvLyBhZG1pbiA9IEdsb2JhbFN0YXRlPEFjY291bnQ+KCk7CiAgICBpbnRjXzAgLy8gMAogICAgYnl0ZWNfMCAvLyAiYWRtaW4iCiAgICBhcHBfZ2xvYmFsX2dldF9leAogICAgYXNzZXJ0IC8vIGNoZWNrIEdsb2JhbFN0YXRlIGV4aXN0cwogICAgLy8gc21hcnRfY29udHJhY3RzL2FpX3JlcHV0YXRpb25fY29udHJhY3QvY29udHJhY3QuYWxnby50czo2NAogICAgLy8gYXNzZXJ0KFR4bi5zZW5kZXIgPT09IHRoaXMuYWRtaW4udmFsdWUsICJPbmx5IGFkbWluIGNhbiBkZWxldGUgdGhlIGFwcGxpY2F0aW9uIik7CiAgICA9PQogICAgYXNzZXJ0IC8vIE9ubHkgYWRtaW4gY2FuIGRlbGV0ZSB0aGUgYXBwbGljYXRpb24KICAgIHJldHN1Ygo=",
+        "clear": "I3ByYWdtYSB2ZXJzaW9uIDEwCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCgovLyBAYWxnb3JhbmRmb3VuZGF0aW9uL2FsZ29yYW5kLXR5cGVzY3JpcHQvYmFzZS1jb250cmFjdC5kLnRzOjpCYXNlQ29udHJhY3QuY2xlYXJTdGF0ZVByb2dyYW0oKSAtPiB1aW50NjQ6Cm1haW46CiAgICBwdXNoaW50IDEgLy8gMQogICAgcmV0dXJuCg=="
+    },
+    "byteCode": {
+        "approval": "CiACAAEmAwVhZG1pbg11cGRhdGVDb3VudGVyCnJlcHV0YXRpb24xG0EAI4IEBLhEezYEXmfGrwTXQF2/BCSHwyw2GgCOBAA8ACYAEAACIkMxGYEFEkQxGESIAG0jQzEZFEQxGESIAFwWgAQVH3x1TFCwI0MxGRREMRhENhoBF8AcNhoCF4gAFyNDMRkURDEYFESIAAIjQygxAGcpImeJigIAMQAiKGVEEkSAB3N1YmplY3SL/mcqi/9nIillRCMIKUxniSIqZUSJMQAiKGVEEkSJ",
+        "clear": "CoEBQw=="
+    },
+    "compilerInfo": {
+        "compiler": "puya",
+        "compilerVersion": {
+            "major": 4,
+            "minor": 7,
+            "patch": 0
+        }
+    },
+    "events": [],
+    "templateVariables": {}
+}

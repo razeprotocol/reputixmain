@@ -1,0 +1,547 @@
+#pragma version 10
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 0 1
+    bytecblock 0x151f7c75 "eventCounter" "totalEvents" "currentEventId" "currentEventName" "deployer" "creationFee" "currentEventCreator" "currentEventDate" "currentEventLocation" "currentEventCapacity"
+    // smart_contracts/multi_event_contract/contract.algo.ts:16
+    // export class MultiEventContract extends Contract {
+    txn NumAppArgs
+    bz main_after_if_else@18
+    pushbytess 0x973b616f 0xc8f83149 0x5ae9ac8c 0xfa084dea 0x62a7a40e 0x4a1157b5 0xbba33368 0x1513f82c 0x9f596dc1 0x5b140893 0x699a3a2e 0x993c6e77 // method "createApplication(uint64)void", method "createEvent(string,uint64,string,uint64)void", method "getCurrentEventDetails()uint64", method "getCurrentEventCreator()byte[]", method "getCurrentEventName()string", method "getCurrentEventDate()uint64", method "getCurrentEventLocation()string", method "getCurrentEventCapacity()uint64", method "getEventDetails()string", method "getTotalEvents()uint64", method "getEventCounter()uint64", method "updateCreationFee(uint64)void"
+    txna ApplicationArgs 0
+    match main_createApplication_route@3 main_createEvent_route@4 main_getCurrentEventDetails_route@5 main_getCurrentEventCreator_route@6 main_getCurrentEventName_route@7 main_getCurrentEventDate_route@8 main_getCurrentEventLocation_route@9 main_getCurrentEventCapacity_route@10 main_getEventDetails_route@11 main_getTotalEvents_route@12 main_getEventCounter_route@13 main_updateCreationFee_route@14
+
+main_after_if_else@18:
+    // smart_contracts/multi_event_contract/contract.algo.ts:16
+    // export class MultiEventContract extends Contract {
+    intc_0 // 0
+    return
+
+main_updateCreationFee_route@14:
+    // smart_contracts/multi_event_contract/contract.algo.ts:151
+    // updateCreationFee(newFee: uint64): void {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    // smart_contracts/multi_event_contract/contract.algo.ts:16
+    // export class MultiEventContract extends Contract {
+    txna ApplicationArgs 1
+    btoi
+    // smart_contracts/multi_event_contract/contract.algo.ts:151
+    // updateCreationFee(newFee: uint64): void {
+    callsub updateCreationFee
+    intc_1 // 1
+    return
+
+main_getEventCounter_route@13:
+    // smart_contracts/multi_event_contract/contract.algo.ts:143
+    // getEventCounter(): uint64 {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub getEventCounter
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+main_getTotalEvents_route@12:
+    // smart_contracts/multi_event_contract/contract.algo.ts:136
+    // getTotalEvents(): uint64 {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub getTotalEvents
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+main_getEventDetails_route@11:
+    // smart_contracts/multi_event_contract/contract.algo.ts:129
+    // getEventDetails(): string {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub getEventDetails
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+main_getCurrentEventCapacity_route@10:
+    // smart_contracts/multi_event_contract/contract.algo.ts:121
+    // getCurrentEventCapacity(): uint64 {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub getCurrentEventCapacity
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+main_getCurrentEventLocation_route@9:
+    // smart_contracts/multi_event_contract/contract.algo.ts:114
+    // getCurrentEventLocation(): string {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub getCurrentEventLocation
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+main_getCurrentEventDate_route@8:
+    // smart_contracts/multi_event_contract/contract.algo.ts:107
+    // getCurrentEventDate(): uint64 {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub getCurrentEventDate
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+main_getCurrentEventName_route@7:
+    // smart_contracts/multi_event_contract/contract.algo.ts:100
+    // getCurrentEventName(): string {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub getCurrentEventName
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+main_getCurrentEventCreator_route@6:
+    // smart_contracts/multi_event_contract/contract.algo.ts:93
+    // getCurrentEventCreator(): bytes {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub getCurrentEventCreator
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+main_getCurrentEventDetails_route@5:
+    // smart_contracts/multi_event_contract/contract.algo.ts:86
+    // getCurrentEventDetails(): uint64 {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub getCurrentEventDetails
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+main_createEvent_route@4:
+    // smart_contracts/multi_event_contract/contract.algo.ts:60-65
+    // createEvent(
+    //   name: string,
+    //   date: uint64,
+    //   location: string,
+    //   capacity: uint64
+    // ): void {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    // smart_contracts/multi_event_contract/contract.algo.ts:16
+    // export class MultiEventContract extends Contract {
+    txna ApplicationArgs 1
+    extract 2 0
+    txna ApplicationArgs 2
+    btoi
+    txna ApplicationArgs 3
+    extract 2 0
+    txna ApplicationArgs 4
+    btoi
+    // smart_contracts/multi_event_contract/contract.algo.ts:60-65
+    // createEvent(
+    //   name: string,
+    //   date: uint64,
+    //   location: string,
+    //   capacity: uint64
+    // ): void {
+    callsub createEvent
+    intc_1 // 1
+    return
+
+main_createApplication_route@3:
+    // smart_contracts/multi_event_contract/contract.algo.ts:43
+    // createApplication(fee: uint64): void {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    !
+    assert // can only call when creating
+    // smart_contracts/multi_event_contract/contract.algo.ts:16
+    // export class MultiEventContract extends Contract {
+    txna ApplicationArgs 1
+    btoi
+    // smart_contracts/multi_event_contract/contract.algo.ts:43
+    // createApplication(fee: uint64): void {
+    callsub createApplication
+    intc_1 // 1
+    return
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.createApplication(fee: uint64) -> void:
+createApplication:
+    // smart_contracts/multi_event_contract/contract.algo.ts:43
+    // createApplication(fee: uint64): void {
+    proto 1 0
+    // smart_contracts/multi_event_contract/contract.algo.ts:18
+    // deployer = GlobalState<Account>();
+    bytec 5 // "deployer"
+    // smart_contracts/multi_event_contract/contract.algo.ts:44
+    // this.deployer.value = Txn.sender;
+    txn Sender
+    app_global_put
+    // smart_contracts/multi_event_contract/contract.algo.ts:21
+    // creationFee = GlobalState<uint64>();
+    bytec 6 // "creationFee"
+    // smart_contracts/multi_event_contract/contract.algo.ts:45
+    // this.creationFee.value = fee;
+    frame_dig -1
+    app_global_put
+    // smart_contracts/multi_event_contract/contract.algo.ts:24
+    // eventCounter = GlobalState<uint64>();
+    bytec_1 // "eventCounter"
+    // smart_contracts/multi_event_contract/contract.algo.ts:46
+    // this.eventCounter.value = 0;
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/multi_event_contract/contract.algo.ts:27
+    // totalEvents = GlobalState<uint64>();
+    bytec_2 // "totalEvents"
+    // smart_contracts/multi_event_contract/contract.algo.ts:47
+    // this.totalEvents.value = 0;
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/multi_event_contract/contract.algo.ts:30
+    // currentEventId = GlobalState<uint64>();
+    bytec_3 // "currentEventId"
+    // smart_contracts/multi_event_contract/contract.algo.ts:48
+    // this.currentEventId.value = 0;
+    intc_0 // 0
+    app_global_put
+    retsub
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.createEvent(name: bytes, date: uint64, location: bytes, capacity: uint64) -> void:
+createEvent:
+    // smart_contracts/multi_event_contract/contract.algo.ts:60-65
+    // createEvent(
+    //   name: string,
+    //   date: uint64,
+    //   location: string,
+    //   capacity: uint64
+    // ): void {
+    proto 4 0
+    // smart_contracts/multi_event_contract/contract.algo.ts:24
+    // eventCounter = GlobalState<uint64>();
+    intc_0 // 0
+    bytec_1 // "eventCounter"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:67
+    // this.eventCounter.value = this.eventCounter.value + 1;
+    intc_1 // 1
+    +
+    // smart_contracts/multi_event_contract/contract.algo.ts:24
+    // eventCounter = GlobalState<uint64>();
+    bytec_1 // "eventCounter"
+    // smart_contracts/multi_event_contract/contract.algo.ts:67
+    // this.eventCounter.value = this.eventCounter.value + 1;
+    swap
+    app_global_put
+    // smart_contracts/multi_event_contract/contract.algo.ts:24
+    // eventCounter = GlobalState<uint64>();
+    intc_0 // 0
+    bytec_1 // "eventCounter"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:30
+    // currentEventId = GlobalState<uint64>();
+    bytec_3 // "currentEventId"
+    // smart_contracts/multi_event_contract/contract.algo.ts:71
+    // this.currentEventId.value = eventId;
+    swap
+    app_global_put
+    // smart_contracts/multi_event_contract/contract.algo.ts:31
+    // currentEventCreator = GlobalState<Account>();
+    bytec 7 // "currentEventCreator"
+    // smart_contracts/multi_event_contract/contract.algo.ts:72
+    // this.currentEventCreator.value = Txn.sender;
+    txn Sender
+    app_global_put
+    // smart_contracts/multi_event_contract/contract.algo.ts:32
+    // currentEventName = GlobalState<string>();
+    bytec 4 // "currentEventName"
+    // smart_contracts/multi_event_contract/contract.algo.ts:73
+    // this.currentEventName.value = name;
+    frame_dig -4
+    app_global_put
+    // smart_contracts/multi_event_contract/contract.algo.ts:33
+    // currentEventDate = GlobalState<uint64>();
+    bytec 8 // "currentEventDate"
+    // smart_contracts/multi_event_contract/contract.algo.ts:74
+    // this.currentEventDate.value = date;
+    frame_dig -3
+    app_global_put
+    // smart_contracts/multi_event_contract/contract.algo.ts:34
+    // currentEventLocation = GlobalState<string>();
+    bytec 9 // "currentEventLocation"
+    // smart_contracts/multi_event_contract/contract.algo.ts:75
+    // this.currentEventLocation.value = location;
+    frame_dig -2
+    app_global_put
+    // smart_contracts/multi_event_contract/contract.algo.ts:35
+    // currentEventCapacity = GlobalState<uint64>();
+    bytec 10 // "currentEventCapacity"
+    // smart_contracts/multi_event_contract/contract.algo.ts:76
+    // this.currentEventCapacity.value = capacity;
+    frame_dig -1
+    app_global_put
+    // smart_contracts/multi_event_contract/contract.algo.ts:27
+    // totalEvents = GlobalState<uint64>();
+    intc_0 // 0
+    bytec_2 // "totalEvents"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:79
+    // this.totalEvents.value = this.totalEvents.value + 1;
+    intc_1 // 1
+    +
+    // smart_contracts/multi_event_contract/contract.algo.ts:27
+    // totalEvents = GlobalState<uint64>();
+    bytec_2 // "totalEvents"
+    // smart_contracts/multi_event_contract/contract.algo.ts:79
+    // this.totalEvents.value = this.totalEvents.value + 1;
+    swap
+    app_global_put
+    retsub
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventDetails() -> uint64:
+getCurrentEventDetails:
+    // smart_contracts/multi_event_contract/contract.algo.ts:30
+    // currentEventId = GlobalState<uint64>();
+    intc_0 // 0
+    bytec_3 // "currentEventId"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:87
+    // return this.currentEventId.value;
+    retsub
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventCreator() -> bytes:
+getCurrentEventCreator:
+    // smart_contracts/multi_event_contract/contract.algo.ts:31
+    // currentEventCreator = GlobalState<Account>();
+    intc_0 // 0
+    bytec 7 // "currentEventCreator"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:94
+    // return this.currentEventCreator.value.bytes;
+    retsub
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventName() -> bytes:
+getCurrentEventName:
+    // smart_contracts/multi_event_contract/contract.algo.ts:32
+    // currentEventName = GlobalState<string>();
+    intc_0 // 0
+    bytec 4 // "currentEventName"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:101
+    // return this.currentEventName.value;
+    retsub
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventDate() -> uint64:
+getCurrentEventDate:
+    // smart_contracts/multi_event_contract/contract.algo.ts:33
+    // currentEventDate = GlobalState<uint64>();
+    intc_0 // 0
+    bytec 8 // "currentEventDate"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:108
+    // return this.currentEventDate.value;
+    retsub
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventLocation() -> bytes:
+getCurrentEventLocation:
+    // smart_contracts/multi_event_contract/contract.algo.ts:34
+    // currentEventLocation = GlobalState<string>();
+    intc_0 // 0
+    bytec 9 // "currentEventLocation"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:115
+    // return this.currentEventLocation.value;
+    retsub
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventCapacity() -> uint64:
+getCurrentEventCapacity:
+    // smart_contracts/multi_event_contract/contract.algo.ts:35
+    // currentEventCapacity = GlobalState<uint64>();
+    intc_0 // 0
+    bytec 10 // "currentEventCapacity"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:122
+    // return this.currentEventCapacity.value;
+    retsub
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getEventDetails() -> bytes:
+getEventDetails:
+    // smart_contracts/multi_event_contract/contract.algo.ts:32
+    // currentEventName = GlobalState<string>();
+    intc_0 // 0
+    bytec 4 // "currentEventName"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:130
+    // return this.currentEventName.value;
+    retsub
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getTotalEvents() -> uint64:
+getTotalEvents:
+    // smart_contracts/multi_event_contract/contract.algo.ts:27
+    // totalEvents = GlobalState<uint64>();
+    intc_0 // 0
+    bytec_2 // "totalEvents"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:137
+    // return this.totalEvents.value;
+    retsub
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getEventCounter() -> uint64:
+getEventCounter:
+    // smart_contracts/multi_event_contract/contract.algo.ts:24
+    // eventCounter = GlobalState<uint64>();
+    intc_0 // 0
+    bytec_1 // "eventCounter"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:144
+    // return this.eventCounter.value;
+    retsub
+
+
+// smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.updateCreationFee(newFee: uint64) -> void:
+updateCreationFee:
+    // smart_contracts/multi_event_contract/contract.algo.ts:151
+    // updateCreationFee(newFee: uint64): void {
+    proto 1 0
+    // smart_contracts/multi_event_contract/contract.algo.ts:152
+    // assert(Txn.sender === this.deployer.value, "Only the deployer can update the creation fee");
+    txn Sender
+    // smart_contracts/multi_event_contract/contract.algo.ts:18
+    // deployer = GlobalState<Account>();
+    intc_0 // 0
+    bytec 5 // "deployer"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/multi_event_contract/contract.algo.ts:152
+    // assert(Txn.sender === this.deployer.value, "Only the deployer can update the creation fee");
+    ==
+    assert // Only the deployer can update the creation fee
+    // smart_contracts/multi_event_contract/contract.algo.ts:21
+    // creationFee = GlobalState<uint64>();
+    bytec 6 // "creationFee"
+    // smart_contracts/multi_event_contract/contract.algo.ts:153
+    // this.creationFee.value = newFee;
+    frame_dig -1
+    app_global_put
+    retsub

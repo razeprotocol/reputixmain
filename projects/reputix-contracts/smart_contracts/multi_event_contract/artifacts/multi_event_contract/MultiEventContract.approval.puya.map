@@ -1,0 +1,2528 @@
+{
+  "version": 3,
+  "sources": [
+    "C:/Users/tuhin/Coding/razeProtocol/repuTix/reputix_client/projects/reputix-contracts/smart_contracts/multi_event_contract/contract.algo.ts"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAeA;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;AAuIE;;AAAA;AAAA;AAAA;;AAAA;AAvIF;;;AAAA;AAuIE;;;AAAA;;AARA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AAPA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AAPA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AARA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AAPA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AAPA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AAPA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AAPA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AAPA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AA1BA;;AAAA;AAAA;AAAA;;AAAA;AA5CF;;;AAAA;;;AAAA;;;AAAA;AAAA;;;AAAA;;;AAAA;;;AAAA;AA4CE;;;AAAA;;AAjBA;;AAAA;AAAA;AAAA;;AAAA;AAAA;AA3BF;;;AAAA;AA2BE;;;AAAA;;AAAA;;;AAzBA;;AA0B4B;;AAA1B;AAvBF;;AAwBE;;AAAA;AArBF;AAsB4B;AAA1B;AAnBF;AAoB2B;AAAzB;AAjBF;AAkB8B;AAA5B;;AAYF;;;AApCA;AAAA;AAAA;AAAA;AA2CsD;AAA1B;AA3C5B;AA2CE;AAAA;AA3CF;AAAA;AAAA;AAAA;AAMA;AAyCE;AAAA;AAxCF;;AAyCuC;;AAArC;AAxCF;;AAyCE;;AAAA;AAxCF;;AAyCE;;AAAA;AAxCF;;AAyCE;;AAAA;AAxCF;;AAyCE;;AAAA;AAjDF;AAAA;AAAA;AAAA;AAoDoD;AAAzB;AApD3B;AAoDE;AAAA;;AAjDF;AAAA;AAAA;AAAA;AAyDE;AAxDF;AAAA;;AAAA;AAAA;AA+DE;AA9DF;AAAA;;AAAA;AAAA;AAqEE;AApEF;AAAA;;AAAA;AAAA;AA2EE;AA1EF;AAAA;;AAAA;AAAA;AAiFE;AAhFF;AAAA;;AAAA;AAAA;AAuFE;AA1FF;AAAA;;AAAA;AAAA;AAkGE;AAvGF;AAAA;AAAA;AAAA;AA8GE;AAjHF;AAAA;AAAA;AAAA;AAwHE;AAOF;;;AACa;;AAtIb;AAAA;;AAAA;AAAA;AAsIS;AAAP;AAnIF;;AAoIE;;AAAA;",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "@algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 0 1"
+    },
+    "5": {
+      "op": "bytecblock 0x151f7c75 \"eventCounter\" \"totalEvents\" \"currentEventId\" \"currentEventName\" \"deployer\" \"creationFee\" \"currentEventCreator\" \"currentEventDate\" \"currentEventLocation\" \"currentEventCapacity\""
+    },
+    "169": {
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "171": {
+      "op": "bz main_after_if_else@18",
+      "stack_out": []
+    },
+    "174": {
+      "op": "pushbytess 0x973b616f 0xc8f83149 0x5ae9ac8c 0xfa084dea 0x62a7a40e 0x4a1157b5 0xbba33368 0x1513f82c 0x9f596dc1 0x5b140893 0x699a3a2e 0x993c6e77 // method \"createApplication(uint64)void\", method \"createEvent(string,uint64,string,uint64)void\", method \"getCurrentEventDetails()uint64\", method \"getCurrentEventCreator()byte[]\", method \"getCurrentEventName()string\", method \"getCurrentEventDate()uint64\", method \"getCurrentEventLocation()string\", method \"getCurrentEventCapacity()uint64\", method \"getEventDetails()string\", method \"getTotalEvents()uint64\", method \"getEventCounter()uint64\", method \"updateCreationFee(uint64)void\"",
+      "defined_out": [
+        "Method(createApplication(uint64)void)",
+        "Method(createEvent(string,uint64,string,uint64)void)",
+        "Method(getCurrentEventCapacity()uint64)",
+        "Method(getCurrentEventCreator()byte[])",
+        "Method(getCurrentEventDate()uint64)",
+        "Method(getCurrentEventDetails()uint64)",
+        "Method(getCurrentEventLocation()string)",
+        "Method(getCurrentEventName()string)",
+        "Method(getEventCounter()uint64)",
+        "Method(getEventDetails()string)",
+        "Method(getTotalEvents()uint64)",
+        "Method(updateCreationFee(uint64)void)"
+      ],
+      "stack_out": [
+        "Method(createApplication(uint64)void)",
+        "Method(createEvent(string,uint64,string,uint64)void)",
+        "Method(getCurrentEventDetails()uint64)",
+        "Method(getCurrentEventCreator()byte[])",
+        "Method(getCurrentEventName()string)",
+        "Method(getCurrentEventDate()uint64)",
+        "Method(getCurrentEventLocation()string)",
+        "Method(getCurrentEventCapacity()uint64)",
+        "Method(getEventDetails()string)",
+        "Method(getTotalEvents()uint64)",
+        "Method(getEventCounter()uint64)",
+        "Method(updateCreationFee(uint64)void)"
+      ]
+    },
+    "236": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(createApplication(uint64)void)",
+        "Method(createEvent(string,uint64,string,uint64)void)",
+        "Method(getCurrentEventCapacity()uint64)",
+        "Method(getCurrentEventCreator()byte[])",
+        "Method(getCurrentEventDate()uint64)",
+        "Method(getCurrentEventDetails()uint64)",
+        "Method(getCurrentEventLocation()string)",
+        "Method(getCurrentEventName()string)",
+        "Method(getEventCounter()uint64)",
+        "Method(getEventDetails()string)",
+        "Method(getTotalEvents()uint64)",
+        "Method(updateCreationFee(uint64)void)",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "Method(createApplication(uint64)void)",
+        "Method(createEvent(string,uint64,string,uint64)void)",
+        "Method(getCurrentEventDetails()uint64)",
+        "Method(getCurrentEventCreator()byte[])",
+        "Method(getCurrentEventName()string)",
+        "Method(getCurrentEventDate()uint64)",
+        "Method(getCurrentEventLocation()string)",
+        "Method(getCurrentEventCapacity()uint64)",
+        "Method(getEventDetails()string)",
+        "Method(getTotalEvents()uint64)",
+        "Method(getEventCounter()uint64)",
+        "Method(updateCreationFee(uint64)void)",
+        "tmp%2#0"
+      ]
+    },
+    "239": {
+      "op": "match main_createApplication_route@3 main_createEvent_route@4 main_getCurrentEventDetails_route@5 main_getCurrentEventCreator_route@6 main_getCurrentEventName_route@7 main_getCurrentEventDate_route@8 main_getCurrentEventLocation_route@9 main_getCurrentEventCapacity_route@10 main_getEventDetails_route@11 main_getTotalEvents_route@12 main_getEventCounter_route@13 main_updateCreationFee_route@14",
+      "stack_out": []
+    },
+    "265": {
+      "block": "main_after_if_else@18",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "266": {
+      "op": "return",
+      "stack_out": []
+    },
+    "267": {
+      "block": "main_updateCreationFee_route@14",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%63#0"
+      ],
+      "stack_out": [
+        "tmp%63#0"
+      ]
+    },
+    "269": {
+      "op": "!",
+      "defined_out": [
+        "tmp%64#0"
+      ],
+      "stack_out": [
+        "tmp%64#0"
+      ]
+    },
+    "270": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "271": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%65#0"
+      ],
+      "stack_out": [
+        "tmp%65#0"
+      ]
+    },
+    "273": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "274": {
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "reinterpret_bytes[8]%3#0"
+      ],
+      "stack_out": [
+        "reinterpret_bytes[8]%3#0"
+      ]
+    },
+    "277": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%67#0"
+      ],
+      "stack_out": [
+        "tmp%67#0"
+      ]
+    },
+    "278": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.updateCreationFee",
+      "op": "callsub updateCreationFee",
+      "stack_out": []
+    },
+    "281": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "282": {
+      "op": "return",
+      "stack_out": []
+    },
+    "283": {
+      "block": "main_getEventCounter_route@13",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%58#0"
+      ],
+      "stack_out": [
+        "tmp%58#0"
+      ]
+    },
+    "285": {
+      "op": "!",
+      "defined_out": [
+        "tmp%59#0"
+      ],
+      "stack_out": [
+        "tmp%59#0"
+      ]
+    },
+    "286": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "287": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%60#0"
+      ],
+      "stack_out": [
+        "tmp%60#0"
+      ]
+    },
+    "289": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "290": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getEventCounter",
+      "op": "callsub getEventCounter",
+      "defined_out": [
+        "to_encode%8#0"
+      ],
+      "stack_out": [
+        "to_encode%8#0"
+      ]
+    },
+    "293": {
+      "op": "itob",
+      "defined_out": [
+        "val_as_bytes%4#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%4#0"
+      ]
+    },
+    "294": {
+      "op": "bytec_0 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "val_as_bytes%4#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%4#0",
+        "0x151f7c75"
+      ]
+    },
+    "295": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "val_as_bytes%4#0"
+      ]
+    },
+    "296": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%62#0"
+      ],
+      "stack_out": [
+        "tmp%62#0"
+      ]
+    },
+    "297": {
+      "op": "log",
+      "stack_out": []
+    },
+    "298": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "299": {
+      "op": "return",
+      "stack_out": []
+    },
+    "300": {
+      "block": "main_getTotalEvents_route@12",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%53#0"
+      ],
+      "stack_out": [
+        "tmp%53#0"
+      ]
+    },
+    "302": {
+      "op": "!",
+      "defined_out": [
+        "tmp%54#0"
+      ],
+      "stack_out": [
+        "tmp%54#0"
+      ]
+    },
+    "303": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "304": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%55#0"
+      ],
+      "stack_out": [
+        "tmp%55#0"
+      ]
+    },
+    "306": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "307": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getTotalEvents",
+      "op": "callsub getTotalEvents",
+      "defined_out": [
+        "to_encode%7#0"
+      ],
+      "stack_out": [
+        "to_encode%7#0"
+      ]
+    },
+    "310": {
+      "op": "itob",
+      "defined_out": [
+        "val_as_bytes%3#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%3#0"
+      ]
+    },
+    "311": {
+      "op": "bytec_0 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "val_as_bytes%3#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%3#0",
+        "0x151f7c75"
+      ]
+    },
+    "312": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "val_as_bytes%3#0"
+      ]
+    },
+    "313": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%57#0"
+      ],
+      "stack_out": [
+        "tmp%57#0"
+      ]
+    },
+    "314": {
+      "op": "log",
+      "stack_out": []
+    },
+    "315": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "316": {
+      "op": "return",
+      "stack_out": []
+    },
+    "317": {
+      "block": "main_getEventDetails_route@11",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%48#0"
+      ],
+      "stack_out": [
+        "tmp%48#0"
+      ]
+    },
+    "319": {
+      "op": "!",
+      "defined_out": [
+        "tmp%49#0"
+      ],
+      "stack_out": [
+        "tmp%49#0"
+      ]
+    },
+    "320": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "321": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%50#0"
+      ],
+      "stack_out": [
+        "tmp%50#0"
+      ]
+    },
+    "323": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "324": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getEventDetails",
+      "op": "callsub getEventDetails",
+      "defined_out": [
+        "to_encode%6#0"
+      ],
+      "stack_out": [
+        "to_encode%6#0"
+      ]
+    },
+    "327": {
+      "op": "dup",
+      "defined_out": [
+        "to_encode%6#0",
+        "to_encode%6#0 (copy)"
+      ],
+      "stack_out": [
+        "to_encode%6#0",
+        "to_encode%6#0 (copy)"
+      ]
+    },
+    "328": {
+      "op": "len",
+      "defined_out": [
+        "length%3#0",
+        "to_encode%6#0"
+      ],
+      "stack_out": [
+        "to_encode%6#0",
+        "length%3#0"
+      ]
+    },
+    "329": {
+      "op": "itob",
+      "defined_out": [
+        "as_bytes%3#0",
+        "to_encode%6#0"
+      ],
+      "stack_out": [
+        "to_encode%6#0",
+        "as_bytes%3#0"
+      ]
+    },
+    "330": {
+      "op": "extract 6 2",
+      "defined_out": [
+        "length_uint16%3#0",
+        "to_encode%6#0"
+      ],
+      "stack_out": [
+        "to_encode%6#0",
+        "length_uint16%3#0"
+      ]
+    },
+    "333": {
+      "op": "swap",
+      "stack_out": [
+        "length_uint16%3#0",
+        "to_encode%6#0"
+      ]
+    },
+    "334": {
+      "op": "concat",
+      "defined_out": [
+        "encoded_value%3#0"
+      ],
+      "stack_out": [
+        "encoded_value%3#0"
+      ]
+    },
+    "335": {
+      "op": "bytec_0 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "encoded_value%3#0"
+      ],
+      "stack_out": [
+        "encoded_value%3#0",
+        "0x151f7c75"
+      ]
+    },
+    "336": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "encoded_value%3#0"
+      ]
+    },
+    "337": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%52#0"
+      ],
+      "stack_out": [
+        "tmp%52#0"
+      ]
+    },
+    "338": {
+      "op": "log",
+      "stack_out": []
+    },
+    "339": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "340": {
+      "op": "return",
+      "stack_out": []
+    },
+    "341": {
+      "block": "main_getCurrentEventCapacity_route@10",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%43#0"
+      ],
+      "stack_out": [
+        "tmp%43#0"
+      ]
+    },
+    "343": {
+      "op": "!",
+      "defined_out": [
+        "tmp%44#0"
+      ],
+      "stack_out": [
+        "tmp%44#0"
+      ]
+    },
+    "344": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "345": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%45#0"
+      ],
+      "stack_out": [
+        "tmp%45#0"
+      ]
+    },
+    "347": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "348": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventCapacity",
+      "op": "callsub getCurrentEventCapacity",
+      "defined_out": [
+        "to_encode%5#0"
+      ],
+      "stack_out": [
+        "to_encode%5#0"
+      ]
+    },
+    "351": {
+      "op": "itob",
+      "defined_out": [
+        "val_as_bytes%2#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%2#0"
+      ]
+    },
+    "352": {
+      "op": "bytec_0 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "val_as_bytes%2#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%2#0",
+        "0x151f7c75"
+      ]
+    },
+    "353": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "val_as_bytes%2#0"
+      ]
+    },
+    "354": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%47#0"
+      ],
+      "stack_out": [
+        "tmp%47#0"
+      ]
+    },
+    "355": {
+      "op": "log",
+      "stack_out": []
+    },
+    "356": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "357": {
+      "op": "return",
+      "stack_out": []
+    },
+    "358": {
+      "block": "main_getCurrentEventLocation_route@9",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%38#0"
+      ],
+      "stack_out": [
+        "tmp%38#0"
+      ]
+    },
+    "360": {
+      "op": "!",
+      "defined_out": [
+        "tmp%39#0"
+      ],
+      "stack_out": [
+        "tmp%39#0"
+      ]
+    },
+    "361": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "362": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%40#0"
+      ],
+      "stack_out": [
+        "tmp%40#0"
+      ]
+    },
+    "364": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "365": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventLocation",
+      "op": "callsub getCurrentEventLocation",
+      "defined_out": [
+        "to_encode%4#0"
+      ],
+      "stack_out": [
+        "to_encode%4#0"
+      ]
+    },
+    "368": {
+      "op": "dup",
+      "defined_out": [
+        "to_encode%4#0",
+        "to_encode%4#0 (copy)"
+      ],
+      "stack_out": [
+        "to_encode%4#0",
+        "to_encode%4#0 (copy)"
+      ]
+    },
+    "369": {
+      "op": "len",
+      "defined_out": [
+        "length%2#0",
+        "to_encode%4#0"
+      ],
+      "stack_out": [
+        "to_encode%4#0",
+        "length%2#0"
+      ]
+    },
+    "370": {
+      "op": "itob",
+      "defined_out": [
+        "as_bytes%2#0",
+        "to_encode%4#0"
+      ],
+      "stack_out": [
+        "to_encode%4#0",
+        "as_bytes%2#0"
+      ]
+    },
+    "371": {
+      "op": "extract 6 2",
+      "defined_out": [
+        "length_uint16%2#0",
+        "to_encode%4#0"
+      ],
+      "stack_out": [
+        "to_encode%4#0",
+        "length_uint16%2#0"
+      ]
+    },
+    "374": {
+      "op": "swap",
+      "stack_out": [
+        "length_uint16%2#0",
+        "to_encode%4#0"
+      ]
+    },
+    "375": {
+      "op": "concat",
+      "defined_out": [
+        "encoded_value%2#0"
+      ],
+      "stack_out": [
+        "encoded_value%2#0"
+      ]
+    },
+    "376": {
+      "op": "bytec_0 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "encoded_value%2#0"
+      ],
+      "stack_out": [
+        "encoded_value%2#0",
+        "0x151f7c75"
+      ]
+    },
+    "377": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "encoded_value%2#0"
+      ]
+    },
+    "378": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%42#0"
+      ],
+      "stack_out": [
+        "tmp%42#0"
+      ]
+    },
+    "379": {
+      "op": "log",
+      "stack_out": []
+    },
+    "380": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "381": {
+      "op": "return",
+      "stack_out": []
+    },
+    "382": {
+      "block": "main_getCurrentEventDate_route@8",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%33#0"
+      ],
+      "stack_out": [
+        "tmp%33#0"
+      ]
+    },
+    "384": {
+      "op": "!",
+      "defined_out": [
+        "tmp%34#0"
+      ],
+      "stack_out": [
+        "tmp%34#0"
+      ]
+    },
+    "385": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "386": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%35#0"
+      ],
+      "stack_out": [
+        "tmp%35#0"
+      ]
+    },
+    "388": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "389": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventDate",
+      "op": "callsub getCurrentEventDate",
+      "defined_out": [
+        "to_encode%3#0"
+      ],
+      "stack_out": [
+        "to_encode%3#0"
+      ]
+    },
+    "392": {
+      "op": "itob",
+      "defined_out": [
+        "val_as_bytes%1#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%1#0"
+      ]
+    },
+    "393": {
+      "op": "bytec_0 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "val_as_bytes%1#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%1#0",
+        "0x151f7c75"
+      ]
+    },
+    "394": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "val_as_bytes%1#0"
+      ]
+    },
+    "395": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%37#0"
+      ],
+      "stack_out": [
+        "tmp%37#0"
+      ]
+    },
+    "396": {
+      "op": "log",
+      "stack_out": []
+    },
+    "397": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "398": {
+      "op": "return",
+      "stack_out": []
+    },
+    "399": {
+      "block": "main_getCurrentEventName_route@7",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%28#0"
+      ],
+      "stack_out": [
+        "tmp%28#0"
+      ]
+    },
+    "401": {
+      "op": "!",
+      "defined_out": [
+        "tmp%29#0"
+      ],
+      "stack_out": [
+        "tmp%29#0"
+      ]
+    },
+    "402": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "403": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%30#0"
+      ],
+      "stack_out": [
+        "tmp%30#0"
+      ]
+    },
+    "405": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "406": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventName",
+      "op": "callsub getCurrentEventName",
+      "defined_out": [
+        "to_encode%2#0"
+      ],
+      "stack_out": [
+        "to_encode%2#0"
+      ]
+    },
+    "409": {
+      "op": "dup",
+      "defined_out": [
+        "to_encode%2#0",
+        "to_encode%2#0 (copy)"
+      ],
+      "stack_out": [
+        "to_encode%2#0",
+        "to_encode%2#0 (copy)"
+      ]
+    },
+    "410": {
+      "op": "len",
+      "defined_out": [
+        "length%1#0",
+        "to_encode%2#0"
+      ],
+      "stack_out": [
+        "to_encode%2#0",
+        "length%1#0"
+      ]
+    },
+    "411": {
+      "op": "itob",
+      "defined_out": [
+        "as_bytes%1#0",
+        "to_encode%2#0"
+      ],
+      "stack_out": [
+        "to_encode%2#0",
+        "as_bytes%1#0"
+      ]
+    },
+    "412": {
+      "op": "extract 6 2",
+      "defined_out": [
+        "length_uint16%1#0",
+        "to_encode%2#0"
+      ],
+      "stack_out": [
+        "to_encode%2#0",
+        "length_uint16%1#0"
+      ]
+    },
+    "415": {
+      "op": "swap",
+      "stack_out": [
+        "length_uint16%1#0",
+        "to_encode%2#0"
+      ]
+    },
+    "416": {
+      "op": "concat",
+      "defined_out": [
+        "encoded_value%1#0"
+      ],
+      "stack_out": [
+        "encoded_value%1#0"
+      ]
+    },
+    "417": {
+      "op": "bytec_0 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "encoded_value%1#0"
+      ],
+      "stack_out": [
+        "encoded_value%1#0",
+        "0x151f7c75"
+      ]
+    },
+    "418": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "encoded_value%1#0"
+      ]
+    },
+    "419": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%32#0"
+      ],
+      "stack_out": [
+        "tmp%32#0"
+      ]
+    },
+    "420": {
+      "op": "log",
+      "stack_out": []
+    },
+    "421": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "422": {
+      "op": "return",
+      "stack_out": []
+    },
+    "423": {
+      "block": "main_getCurrentEventCreator_route@6",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%23#0"
+      ],
+      "stack_out": [
+        "tmp%23#0"
+      ]
+    },
+    "425": {
+      "op": "!",
+      "defined_out": [
+        "tmp%24#0"
+      ],
+      "stack_out": [
+        "tmp%24#0"
+      ]
+    },
+    "426": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "427": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%25#0"
+      ],
+      "stack_out": [
+        "tmp%25#0"
+      ]
+    },
+    "429": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "430": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventCreator",
+      "op": "callsub getCurrentEventCreator",
+      "defined_out": [
+        "to_encode%1#0"
+      ],
+      "stack_out": [
+        "to_encode%1#0"
+      ]
+    },
+    "433": {
+      "op": "dup",
+      "defined_out": [
+        "to_encode%1#0",
+        "to_encode%1#0 (copy)"
+      ],
+      "stack_out": [
+        "to_encode%1#0",
+        "to_encode%1#0 (copy)"
+      ]
+    },
+    "434": {
+      "op": "len",
+      "defined_out": [
+        "length%0#0",
+        "to_encode%1#0"
+      ],
+      "stack_out": [
+        "to_encode%1#0",
+        "length%0#0"
+      ]
+    },
+    "435": {
+      "op": "itob",
+      "defined_out": [
+        "as_bytes%0#0",
+        "to_encode%1#0"
+      ],
+      "stack_out": [
+        "to_encode%1#0",
+        "as_bytes%0#0"
+      ]
+    },
+    "436": {
+      "op": "extract 6 2",
+      "defined_out": [
+        "length_uint16%0#0",
+        "to_encode%1#0"
+      ],
+      "stack_out": [
+        "to_encode%1#0",
+        "length_uint16%0#0"
+      ]
+    },
+    "439": {
+      "op": "swap",
+      "stack_out": [
+        "length_uint16%0#0",
+        "to_encode%1#0"
+      ]
+    },
+    "440": {
+      "op": "concat",
+      "defined_out": [
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "encoded_value%0#0"
+      ]
+    },
+    "441": {
+      "op": "bytec_0 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "encoded_value%0#0"
+      ],
+      "stack_out": [
+        "encoded_value%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "442": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "encoded_value%0#0"
+      ]
+    },
+    "443": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%27#0"
+      ],
+      "stack_out": [
+        "tmp%27#0"
+      ]
+    },
+    "444": {
+      "op": "log",
+      "stack_out": []
+    },
+    "445": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "446": {
+      "op": "return",
+      "stack_out": []
+    },
+    "447": {
+      "block": "main_getCurrentEventDetails_route@5",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%18#0"
+      ],
+      "stack_out": [
+        "tmp%18#0"
+      ]
+    },
+    "449": {
+      "op": "!",
+      "defined_out": [
+        "tmp%19#0"
+      ],
+      "stack_out": [
+        "tmp%19#0"
+      ]
+    },
+    "450": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "451": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%20#0"
+      ],
+      "stack_out": [
+        "tmp%20#0"
+      ]
+    },
+    "453": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "454": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventDetails",
+      "op": "callsub getCurrentEventDetails",
+      "defined_out": [
+        "to_encode%0#0"
+      ],
+      "stack_out": [
+        "to_encode%0#0"
+      ]
+    },
+    "457": {
+      "op": "itob",
+      "defined_out": [
+        "val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%0#0"
+      ]
+    },
+    "458": {
+      "op": "bytec_0 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "459": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "val_as_bytes%0#0"
+      ]
+    },
+    "460": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%22#0"
+      ],
+      "stack_out": [
+        "tmp%22#0"
+      ]
+    },
+    "461": {
+      "op": "log",
+      "stack_out": []
+    },
+    "462": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "463": {
+      "op": "return",
+      "stack_out": []
+    },
+    "464": {
+      "block": "main_createEvent_route@4",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0"
+      ]
+    },
+    "466": {
+      "op": "!",
+      "defined_out": [
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%9#0"
+      ]
+    },
+    "467": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "468": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%10#0"
+      ],
+      "stack_out": [
+        "tmp%10#0"
+      ]
+    },
+    "470": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "471": {
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "tmp%12#0"
+      ],
+      "stack_out": [
+        "tmp%12#0"
+      ]
+    },
+    "474": {
+      "op": "extract 2 0",
+      "defined_out": [
+        "tmp%13#0"
+      ],
+      "stack_out": [
+        "tmp%13#0"
+      ]
+    },
+    "477": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "reinterpret_bytes[8]%1#0",
+        "tmp%13#0"
+      ],
+      "stack_out": [
+        "tmp%13#0",
+        "reinterpret_bytes[8]%1#0"
+      ]
+    },
+    "480": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%13#0",
+        "tmp%14#0"
+      ],
+      "stack_out": [
+        "tmp%13#0",
+        "tmp%14#0"
+      ]
+    },
+    "481": {
+      "op": "txna ApplicationArgs 3",
+      "defined_out": [
+        "tmp%13#0",
+        "tmp%14#0",
+        "tmp%15#0"
+      ],
+      "stack_out": [
+        "tmp%13#0",
+        "tmp%14#0",
+        "tmp%15#0"
+      ]
+    },
+    "484": {
+      "op": "extract 2 0",
+      "defined_out": [
+        "tmp%13#0",
+        "tmp%14#0",
+        "tmp%16#0"
+      ],
+      "stack_out": [
+        "tmp%13#0",
+        "tmp%14#0",
+        "tmp%16#0"
+      ]
+    },
+    "487": {
+      "op": "txna ApplicationArgs 4",
+      "defined_out": [
+        "reinterpret_bytes[8]%2#0",
+        "tmp%13#0",
+        "tmp%14#0",
+        "tmp%16#0"
+      ],
+      "stack_out": [
+        "tmp%13#0",
+        "tmp%14#0",
+        "tmp%16#0",
+        "reinterpret_bytes[8]%2#0"
+      ]
+    },
+    "490": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%13#0",
+        "tmp%14#0",
+        "tmp%16#0",
+        "tmp%17#0"
+      ],
+      "stack_out": [
+        "tmp%13#0",
+        "tmp%14#0",
+        "tmp%16#0",
+        "tmp%17#0"
+      ]
+    },
+    "491": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.createEvent",
+      "op": "callsub createEvent",
+      "stack_out": []
+    },
+    "494": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "495": {
+      "op": "return",
+      "stack_out": []
+    },
+    "496": {
+      "block": "main_createApplication_route@3",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "498": {
+      "op": "!",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "499": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "500": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "502": {
+      "op": "!",
+      "defined_out": [
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0"
+      ]
+    },
+    "503": {
+      "error": "can only call when creating",
+      "op": "assert // can only call when creating",
+      "stack_out": []
+    },
+    "504": {
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "reinterpret_bytes[8]%0#0"
+      ],
+      "stack_out": [
+        "reinterpret_bytes[8]%0#0"
+      ]
+    },
+    "507": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "tmp%7#0"
+      ]
+    },
+    "508": {
+      "callsub": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.createApplication",
+      "op": "callsub createApplication",
+      "stack_out": []
+    },
+    "511": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "512": {
+      "op": "return",
+      "stack_out": []
+    },
+    "513": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.createApplication",
+      "params": {
+        "fee#0": "uint64"
+      },
+      "block": "createApplication",
+      "stack_in": [],
+      "op": "proto 1 0"
+    },
+    "516": {
+      "op": "bytec 5 // \"deployer\"",
+      "defined_out": [
+        "\"deployer\""
+      ],
+      "stack_out": [
+        "\"deployer\""
+      ]
+    },
+    "518": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"deployer\"",
+        "new_state_value%0#0"
+      ],
+      "stack_out": [
+        "\"deployer\"",
+        "new_state_value%0#0"
+      ]
+    },
+    "520": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "521": {
+      "op": "bytec 6 // \"creationFee\"",
+      "defined_out": [
+        "\"creationFee\""
+      ],
+      "stack_out": [
+        "\"creationFee\""
+      ]
+    },
+    "523": {
+      "op": "frame_dig -1",
+      "defined_out": [
+        "\"creationFee\"",
+        "fee#0 (copy)"
+      ],
+      "stack_out": [
+        "\"creationFee\"",
+        "fee#0 (copy)"
+      ]
+    },
+    "525": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "526": {
+      "op": "bytec_1 // \"eventCounter\"",
+      "defined_out": [
+        "\"eventCounter\""
+      ],
+      "stack_out": [
+        "\"eventCounter\""
+      ]
+    },
+    "527": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "\"eventCounter\"",
+        "0"
+      ],
+      "stack_out": [
+        "\"eventCounter\"",
+        "0"
+      ]
+    },
+    "528": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "529": {
+      "op": "bytec_2 // \"totalEvents\"",
+      "defined_out": [
+        "\"totalEvents\""
+      ],
+      "stack_out": [
+        "\"totalEvents\""
+      ]
+    },
+    "530": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "\"totalEvents\"",
+        "0"
+      ]
+    },
+    "531": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "532": {
+      "op": "bytec_3 // \"currentEventId\"",
+      "defined_out": [
+        "\"currentEventId\""
+      ],
+      "stack_out": [
+        "\"currentEventId\""
+      ]
+    },
+    "533": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "\"currentEventId\"",
+        "0"
+      ]
+    },
+    "534": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "535": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "536": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.createEvent",
+      "params": {
+        "name#0": "bytes",
+        "date#0": "uint64",
+        "location#0": "bytes",
+        "capacity#0": "uint64"
+      },
+      "block": "createEvent",
+      "stack_in": [],
+      "op": "proto 4 0"
+    },
+    "539": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "540": {
+      "op": "bytec_1 // \"eventCounter\"",
+      "defined_out": [
+        "\"eventCounter\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"eventCounter\""
+      ]
+    },
+    "541": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "542": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "543": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "1"
+      ]
+    },
+    "544": {
+      "op": "+",
+      "defined_out": [
+        "new_state_value%0#0"
+      ],
+      "stack_out": [
+        "new_state_value%0#0"
+      ]
+    },
+    "545": {
+      "op": "bytec_1 // \"eventCounter\"",
+      "stack_out": [
+        "new_state_value%0#0",
+        "\"eventCounter\""
+      ]
+    },
+    "546": {
+      "op": "swap",
+      "stack_out": [
+        "\"eventCounter\"",
+        "new_state_value%0#0"
+      ]
+    },
+    "547": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "548": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "0"
+      ]
+    },
+    "549": {
+      "op": "bytec_1 // \"eventCounter\"",
+      "stack_out": [
+        "0",
+        "\"eventCounter\""
+      ]
+    },
+    "550": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "eventId#0",
+        "maybe_exists%1#0"
+      ],
+      "stack_out": [
+        "eventId#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "551": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "eventId#0"
+      ]
+    },
+    "552": {
+      "op": "bytec_3 // \"currentEventId\"",
+      "defined_out": [
+        "\"currentEventId\"",
+        "eventId#0"
+      ],
+      "stack_out": [
+        "eventId#0",
+        "\"currentEventId\""
+      ]
+    },
+    "553": {
+      "op": "swap",
+      "stack_out": [
+        "\"currentEventId\"",
+        "eventId#0"
+      ]
+    },
+    "554": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "555": {
+      "op": "bytec 7 // \"currentEventCreator\"",
+      "defined_out": [
+        "\"currentEventCreator\""
+      ],
+      "stack_out": [
+        "\"currentEventCreator\""
+      ]
+    },
+    "557": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"currentEventCreator\"",
+        "new_state_value%1#0"
+      ],
+      "stack_out": [
+        "\"currentEventCreator\"",
+        "new_state_value%1#0"
+      ]
+    },
+    "559": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "560": {
+      "op": "bytec 4 // \"currentEventName\"",
+      "defined_out": [
+        "\"currentEventName\""
+      ],
+      "stack_out": [
+        "\"currentEventName\""
+      ]
+    },
+    "562": {
+      "op": "frame_dig -4",
+      "defined_out": [
+        "\"currentEventName\"",
+        "name#0 (copy)"
+      ],
+      "stack_out": [
+        "\"currentEventName\"",
+        "name#0 (copy)"
+      ]
+    },
+    "564": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "565": {
+      "op": "bytec 8 // \"currentEventDate\"",
+      "defined_out": [
+        "\"currentEventDate\""
+      ],
+      "stack_out": [
+        "\"currentEventDate\""
+      ]
+    },
+    "567": {
+      "op": "frame_dig -3",
+      "defined_out": [
+        "\"currentEventDate\"",
+        "date#0 (copy)"
+      ],
+      "stack_out": [
+        "\"currentEventDate\"",
+        "date#0 (copy)"
+      ]
+    },
+    "569": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "570": {
+      "op": "bytec 9 // \"currentEventLocation\"",
+      "defined_out": [
+        "\"currentEventLocation\""
+      ],
+      "stack_out": [
+        "\"currentEventLocation\""
+      ]
+    },
+    "572": {
+      "op": "frame_dig -2",
+      "defined_out": [
+        "\"currentEventLocation\"",
+        "location#0 (copy)"
+      ],
+      "stack_out": [
+        "\"currentEventLocation\"",
+        "location#0 (copy)"
+      ]
+    },
+    "574": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "575": {
+      "op": "bytec 10 // \"currentEventCapacity\"",
+      "defined_out": [
+        "\"currentEventCapacity\""
+      ],
+      "stack_out": [
+        "\"currentEventCapacity\""
+      ]
+    },
+    "577": {
+      "op": "frame_dig -1",
+      "defined_out": [
+        "\"currentEventCapacity\"",
+        "capacity#0 (copy)"
+      ],
+      "stack_out": [
+        "\"currentEventCapacity\"",
+        "capacity#0 (copy)"
+      ]
+    },
+    "579": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "580": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "0"
+      ]
+    },
+    "581": {
+      "op": "bytec_2 // \"totalEvents\"",
+      "defined_out": [
+        "\"totalEvents\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"totalEvents\""
+      ]
+    },
+    "582": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%2#0",
+        "maybe_value%2#0"
+      ],
+      "stack_out": [
+        "maybe_value%2#0",
+        "maybe_exists%2#0"
+      ]
+    },
+    "583": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%2#0"
+      ]
+    },
+    "584": {
+      "op": "intc_1 // 1",
+      "stack_out": [
+        "maybe_value%2#0",
+        "1"
+      ]
+    },
+    "585": {
+      "op": "+",
+      "defined_out": [
+        "new_state_value%2#0"
+      ],
+      "stack_out": [
+        "new_state_value%2#0"
+      ]
+    },
+    "586": {
+      "op": "bytec_2 // \"totalEvents\"",
+      "stack_out": [
+        "new_state_value%2#0",
+        "\"totalEvents\""
+      ]
+    },
+    "587": {
+      "op": "swap",
+      "stack_out": [
+        "\"totalEvents\"",
+        "new_state_value%2#0"
+      ]
+    },
+    "588": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "589": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "590": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventDetails",
+      "params": {},
+      "block": "getCurrentEventDetails",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "591": {
+      "op": "bytec_3 // \"currentEventId\"",
+      "defined_out": [
+        "\"currentEventId\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"currentEventId\""
+      ]
+    },
+    "592": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "593": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "594": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "595": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventCreator",
+      "params": {},
+      "block": "getCurrentEventCreator",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "596": {
+      "op": "bytec 7 // \"currentEventCreator\"",
+      "defined_out": [
+        "\"currentEventCreator\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"currentEventCreator\""
+      ]
+    },
+    "598": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "599": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "600": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "601": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventName",
+      "params": {},
+      "block": "getCurrentEventName",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "602": {
+      "op": "bytec 4 // \"currentEventName\"",
+      "defined_out": [
+        "\"currentEventName\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"currentEventName\""
+      ]
+    },
+    "604": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "605": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "606": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "607": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventDate",
+      "params": {},
+      "block": "getCurrentEventDate",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "608": {
+      "op": "bytec 8 // \"currentEventDate\"",
+      "defined_out": [
+        "\"currentEventDate\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"currentEventDate\""
+      ]
+    },
+    "610": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "611": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "612": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "613": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventLocation",
+      "params": {},
+      "block": "getCurrentEventLocation",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "614": {
+      "op": "bytec 9 // \"currentEventLocation\"",
+      "defined_out": [
+        "\"currentEventLocation\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"currentEventLocation\""
+      ]
+    },
+    "616": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "617": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "618": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "619": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getCurrentEventCapacity",
+      "params": {},
+      "block": "getCurrentEventCapacity",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "620": {
+      "op": "bytec 10 // \"currentEventCapacity\"",
+      "defined_out": [
+        "\"currentEventCapacity\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"currentEventCapacity\""
+      ]
+    },
+    "622": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "623": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "624": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "625": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getEventDetails",
+      "params": {},
+      "block": "getEventDetails",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "626": {
+      "op": "bytec 4 // \"currentEventName\"",
+      "defined_out": [
+        "\"currentEventName\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"currentEventName\""
+      ]
+    },
+    "628": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "629": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "630": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "631": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getTotalEvents",
+      "params": {},
+      "block": "getTotalEvents",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "632": {
+      "op": "bytec_2 // \"totalEvents\"",
+      "defined_out": [
+        "\"totalEvents\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"totalEvents\""
+      ]
+    },
+    "633": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "634": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "635": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "636": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.getEventCounter",
+      "params": {},
+      "block": "getEventCounter",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "637": {
+      "op": "bytec_1 // \"eventCounter\"",
+      "defined_out": [
+        "\"eventCounter\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"eventCounter\""
+      ]
+    },
+    "638": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "639": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "640": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "641": {
+      "subroutine": "smart_contracts/multi_event_contract/contract.algo.ts::MultiEventContract.updateCreationFee",
+      "params": {
+        "newFee#0": "uint64"
+      },
+      "block": "updateCreationFee",
+      "stack_in": [],
+      "op": "proto 1 0"
+    },
+    "644": {
+      "op": "txn Sender",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "646": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0"
+      ]
+    },
+    "647": {
+      "op": "bytec 5 // \"deployer\"",
+      "defined_out": [
+        "\"deployer\"",
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0",
+        "\"deployer\""
+      ]
+    },
+    "649": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "650": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "651": {
+      "op": "==",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "652": {
+      "error": "Only the deployer can update the creation fee",
+      "op": "assert // Only the deployer can update the creation fee",
+      "stack_out": []
+    },
+    "653": {
+      "op": "bytec 6 // \"creationFee\"",
+      "defined_out": [
+        "\"creationFee\""
+      ],
+      "stack_out": [
+        "\"creationFee\""
+      ]
+    },
+    "655": {
+      "op": "frame_dig -1",
+      "defined_out": [
+        "\"creationFee\"",
+        "newFee#0 (copy)"
+      ],
+      "stack_out": [
+        "\"creationFee\"",
+        "newFee#0 (copy)"
+      ]
+    },
+    "657": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "658": {
+      "retsub": true,
+      "op": "retsub"
+    }
+  }
+}

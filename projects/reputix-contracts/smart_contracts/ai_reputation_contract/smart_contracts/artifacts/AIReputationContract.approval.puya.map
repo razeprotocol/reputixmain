@@ -1,0 +1,805 @@
+{
+  "version": 3,
+  "sources": [
+    "C:/Users/tuhin/Coding/razeProtocol/repuTix/reputix_client/projects/reputix-contracts/smart_contracts/ai_reputation_contract/contract.algo.ts"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAWA;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;;;AAAA;;AAmDE;;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;;AALA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;;;;;;AAAA;AAAA;AAAA;AAAA;;AApBA;;AAAA;AAAA;AAAA;;AAAA;AA1BF;;;AAAA;AAAA;;AAAA;;;AAAA;AA0BE;;;AAAA;;AAZA;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;;;AAAA;;AAZA;AAayB;;AAAvB;AAVF;AAW6B;AAA3B;;AAUF;;;AAEa;;AA1Bb;AAAA;AAAA;AAAA;AA0BS;AAAP;AApBF;;;;;;;;;AAuBE;;AAAA;AApBF;AAqBE;;AAAA;AA3BF;AAAA;AAAA;AAAA;AA8BwD;AAA3B;AA9B7B;AA8BE;AAAA;;AAxBF;AAAA;AAAA;AAAA;AAoCE;AAKW;;AAlDb;AAAA;AAAA;AAAA;AAkDS;AAAP;",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "@algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 0 1"
+    },
+    "5": {
+      "op": "bytecblock \"admin\" \"updateCounter\" \"reputation\""
+    },
+    "38": {
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "40": {
+      "op": "bz main_after_if_else@10",
+      "stack_out": []
+    },
+    "43": {
+      "op": "pushbytess 0xb8447b36 0x5e67c6af 0xd7405dbf 0x2487c32c // method \"createApplication()void\", method \"updateReputation(account,uint64)void\", method \"getReputation()uint64\", method \"deleteApplication()void\"",
+      "defined_out": [
+        "Method(createApplication()void)",
+        "Method(deleteApplication()void)",
+        "Method(getReputation()uint64)",
+        "Method(updateReputation(account,uint64)void)"
+      ],
+      "stack_out": [
+        "Method(createApplication()void)",
+        "Method(updateReputation(account,uint64)void)",
+        "Method(getReputation()uint64)",
+        "Method(deleteApplication()void)"
+      ]
+    },
+    "65": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(createApplication()void)",
+        "Method(deleteApplication()void)",
+        "Method(getReputation()uint64)",
+        "Method(updateReputation(account,uint64)void)",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "Method(createApplication()void)",
+        "Method(updateReputation(account,uint64)void)",
+        "Method(getReputation()uint64)",
+        "Method(deleteApplication()void)",
+        "tmp%2#0"
+      ]
+    },
+    "68": {
+      "op": "match main_createApplication_route@3 main_updateReputation_route@4 main_getReputation_route@5 main_deleteApplication_route@6",
+      "stack_out": []
+    },
+    "78": {
+      "block": "main_after_if_else@10",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "79": {
+      "op": "return",
+      "stack_out": []
+    },
+    "80": {
+      "block": "main_deleteApplication_route@6",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%19#0"
+      ],
+      "stack_out": [
+        "tmp%19#0"
+      ]
+    },
+    "82": {
+      "op": "pushint 5 // DeleteApplication",
+      "defined_out": [
+        "DeleteApplication",
+        "tmp%19#0"
+      ],
+      "stack_out": [
+        "tmp%19#0",
+        "DeleteApplication"
+      ]
+    },
+    "84": {
+      "op": "==",
+      "defined_out": [
+        "tmp%20#0"
+      ],
+      "stack_out": [
+        "tmp%20#0"
+      ]
+    },
+    "85": {
+      "error": "OnCompletion is not DeleteApplication",
+      "op": "assert // OnCompletion is not DeleteApplication",
+      "stack_out": []
+    },
+    "86": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%21#0"
+      ],
+      "stack_out": [
+        "tmp%21#0"
+      ]
+    },
+    "88": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "89": {
+      "callsub": "smart_contracts/ai_reputation_contract/contract.algo.ts::AIReputationContract.deleteApplication",
+      "op": "callsub deleteApplication"
+    },
+    "92": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "93": {
+      "op": "return",
+      "stack_out": []
+    },
+    "94": {
+      "block": "main_getReputation_route@5",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%14#0"
+      ],
+      "stack_out": [
+        "tmp%14#0"
+      ]
+    },
+    "96": {
+      "op": "!",
+      "defined_out": [
+        "tmp%15#0"
+      ],
+      "stack_out": [
+        "tmp%15#0"
+      ]
+    },
+    "97": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "98": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%16#0"
+      ],
+      "stack_out": [
+        "tmp%16#0"
+      ]
+    },
+    "100": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "101": {
+      "callsub": "smart_contracts/ai_reputation_contract/contract.algo.ts::AIReputationContract.getReputation",
+      "op": "callsub getReputation",
+      "defined_out": [
+        "to_encode%0#0"
+      ],
+      "stack_out": [
+        "to_encode%0#0"
+      ]
+    },
+    "104": {
+      "op": "itob",
+      "defined_out": [
+        "val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%0#0"
+      ]
+    },
+    "105": {
+      "op": "pushbytes 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "val_as_bytes%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "111": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "val_as_bytes%0#0"
+      ]
+    },
+    "112": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%18#0"
+      ],
+      "stack_out": [
+        "tmp%18#0"
+      ]
+    },
+    "113": {
+      "op": "log",
+      "stack_out": []
+    },
+    "114": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "115": {
+      "op": "return",
+      "stack_out": []
+    },
+    "116": {
+      "block": "main_updateReputation_route@4",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "tmp%7#0"
+      ]
+    },
+    "118": {
+      "op": "!",
+      "defined_out": [
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0"
+      ]
+    },
+    "119": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "120": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%9#0"
+      ]
+    },
+    "122": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "123": {
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "reinterpret_bytes[1]%0#0"
+      ],
+      "stack_out": [
+        "reinterpret_bytes[1]%0#0"
+      ]
+    },
+    "126": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%11#0"
+      ],
+      "stack_out": [
+        "tmp%11#0"
+      ]
+    },
+    "127": {
+      "op": "txnas Accounts",
+      "defined_out": [
+        "tmp%12#0"
+      ],
+      "stack_out": [
+        "tmp%12#0"
+      ]
+    },
+    "129": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "reinterpret_bytes[8]%0#0",
+        "tmp%12#0"
+      ],
+      "stack_out": [
+        "tmp%12#0",
+        "reinterpret_bytes[8]%0#0"
+      ]
+    },
+    "132": {
+      "op": "btoi",
+      "defined_out": [
+        "tmp%12#0",
+        "tmp%13#0"
+      ],
+      "stack_out": [
+        "tmp%12#0",
+        "tmp%13#0"
+      ]
+    },
+    "133": {
+      "callsub": "smart_contracts/ai_reputation_contract/contract.algo.ts::AIReputationContract.updateReputation",
+      "op": "callsub updateReputation",
+      "stack_out": []
+    },
+    "136": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "137": {
+      "op": "return",
+      "stack_out": []
+    },
+    "138": {
+      "block": "main_createApplication_route@3",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "140": {
+      "op": "!",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "141": {
+      "error": "OnCompletion is not NoOp",
+      "op": "assert // OnCompletion is not NoOp",
+      "stack_out": []
+    },
+    "142": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "tmp%5#0"
+      ]
+    },
+    "144": {
+      "op": "!",
+      "defined_out": [
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0"
+      ]
+    },
+    "145": {
+      "error": "can only call when creating",
+      "op": "assert // can only call when creating",
+      "stack_out": []
+    },
+    "146": {
+      "callsub": "smart_contracts/ai_reputation_contract/contract.algo.ts::AIReputationContract.createApplication",
+      "op": "callsub createApplication"
+    },
+    "149": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "150": {
+      "op": "return",
+      "stack_out": []
+    },
+    "151": {
+      "subroutine": "smart_contracts/ai_reputation_contract/contract.algo.ts::AIReputationContract.createApplication",
+      "params": {},
+      "block": "createApplication",
+      "stack_in": [],
+      "op": "bytec_0 // \"admin\"",
+      "defined_out": [
+        "\"admin\""
+      ],
+      "stack_out": [
+        "\"admin\""
+      ]
+    },
+    "152": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"admin\"",
+        "new_state_value%0#0"
+      ],
+      "stack_out": [
+        "\"admin\"",
+        "new_state_value%0#0"
+      ]
+    },
+    "154": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "155": {
+      "op": "bytec_1 // \"updateCounter\"",
+      "defined_out": [
+        "\"updateCounter\""
+      ],
+      "stack_out": [
+        "\"updateCounter\""
+      ]
+    },
+    "156": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "\"updateCounter\"",
+        "0"
+      ],
+      "stack_out": [
+        "\"updateCounter\"",
+        "0"
+      ]
+    },
+    "157": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "158": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "159": {
+      "subroutine": "smart_contracts/ai_reputation_contract/contract.algo.ts::AIReputationContract.updateReputation",
+      "params": {
+        "subjectAddr#0": "bytes",
+        "score#0": "uint64"
+      },
+      "block": "updateReputation",
+      "stack_in": [],
+      "op": "proto 2 0"
+    },
+    "162": {
+      "op": "txn Sender",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "164": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0"
+      ]
+    },
+    "165": {
+      "op": "bytec_0 // \"admin\"",
+      "defined_out": [
+        "\"admin\"",
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0",
+        "\"admin\""
+      ]
+    },
+    "166": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "167": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "168": {
+      "op": "==",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "169": {
+      "error": "Only admin can update reputations",
+      "op": "assert // Only admin can update reputations",
+      "stack_out": []
+    },
+    "170": {
+      "op": "pushbytes \"subject\"",
+      "defined_out": [
+        "\"subject\""
+      ],
+      "stack_out": [
+        "\"subject\""
+      ]
+    },
+    "179": {
+      "op": "frame_dig -2",
+      "defined_out": [
+        "\"subject\"",
+        "subjectAddr#0 (copy)"
+      ],
+      "stack_out": [
+        "\"subject\"",
+        "subjectAddr#0 (copy)"
+      ]
+    },
+    "181": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "182": {
+      "op": "bytec_2 // \"reputation\"",
+      "defined_out": [
+        "\"reputation\""
+      ],
+      "stack_out": [
+        "\"reputation\""
+      ]
+    },
+    "183": {
+      "op": "frame_dig -1",
+      "defined_out": [
+        "\"reputation\"",
+        "score#0 (copy)"
+      ],
+      "stack_out": [
+        "\"reputation\"",
+        "score#0 (copy)"
+      ]
+    },
+    "185": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "186": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "0"
+      ]
+    },
+    "187": {
+      "op": "bytec_1 // \"updateCounter\"",
+      "defined_out": [
+        "\"updateCounter\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"updateCounter\""
+      ]
+    },
+    "188": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%1#0",
+        "maybe_value%1#0"
+      ],
+      "stack_out": [
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "189": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%1#0"
+      ]
+    },
+    "190": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1",
+        "maybe_value%1#0"
+      ],
+      "stack_out": [
+        "maybe_value%1#0",
+        "1"
+      ]
+    },
+    "191": {
+      "op": "+",
+      "defined_out": [
+        "new_state_value%0#0"
+      ],
+      "stack_out": [
+        "new_state_value%0#0"
+      ]
+    },
+    "192": {
+      "op": "bytec_1 // \"updateCounter\"",
+      "stack_out": [
+        "new_state_value%0#0",
+        "\"updateCounter\""
+      ]
+    },
+    "193": {
+      "op": "swap",
+      "stack_out": [
+        "\"updateCounter\"",
+        "new_state_value%0#0"
+      ]
+    },
+    "194": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "195": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "196": {
+      "subroutine": "smart_contracts/ai_reputation_contract/contract.algo.ts::AIReputationContract.getReputation",
+      "params": {},
+      "block": "getReputation",
+      "stack_in": [],
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "197": {
+      "op": "bytec_2 // \"reputation\"",
+      "defined_out": [
+        "\"reputation\"",
+        "0"
+      ],
+      "stack_out": [
+        "0",
+        "\"reputation\""
+      ]
+    },
+    "198": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "199": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "200": {
+      "retsub": true,
+      "op": "retsub"
+    },
+    "201": {
+      "subroutine": "smart_contracts/ai_reputation_contract/contract.algo.ts::AIReputationContract.deleteApplication",
+      "params": {},
+      "block": "deleteApplication",
+      "stack_in": [],
+      "op": "txn Sender",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "203": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0"
+      ]
+    },
+    "204": {
+      "op": "bytec_0 // \"admin\"",
+      "defined_out": [
+        "\"admin\"",
+        "0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0",
+        "\"admin\""
+      ]
+    },
+    "205": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "206": {
+      "error": "check GlobalState exists",
+      "op": "assert // check GlobalState exists",
+      "stack_out": [
+        "tmp%0#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "207": {
+      "op": "==",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "208": {
+      "error": "Only admin can delete the application",
+      "op": "assert // Only admin can delete the application",
+      "stack_out": []
+    },
+    "209": {
+      "retsub": true,
+      "op": "retsub"
+    }
+  }
+}

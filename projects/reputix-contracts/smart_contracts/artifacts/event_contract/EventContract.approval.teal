@@ -1,0 +1,278 @@
+#pragma version 10
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 0 1
+    bytecblock "eventName" "organizer" "" "eventDate" "eventLocation" "eventCapacity"
+    // smart_contracts/event_contract/contract.algo.ts:8
+    // export class EventContract extends Contract {
+    txn NumAppArgs
+    bz main_after_if_else@10
+    pushbytess 0x973b616f 0xc8f83149 0x78c5c494 0x2487c32c // method "createApplication(uint64)void", method "createEvent(string,uint64,string,uint64)void", method "getEventDetails()(string,uint64,string,uint64)", method "deleteApplication()void"
+    txna ApplicationArgs 0
+    match main_createApplication_route@3 main_createEvent_route@4 main_getEventDetails_route@5 main_deleteApplication_route@6
+
+main_after_if_else@10:
+    // smart_contracts/event_contract/contract.algo.ts:8
+    // export class EventContract extends Contract {
+    intc_0 // 0
+    return
+
+main_deleteApplication_route@6:
+    // smart_contracts/event_contract/contract.algo.ts:82
+    // deleteApplication(): void {
+    txn OnCompletion
+    pushint 5 // DeleteApplication
+    ==
+    assert // OnCompletion is not DeleteApplication
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub deleteApplication
+    intc_1 // 1
+    return
+
+main_getEventDetails_route@5:
+    // smart_contracts/event_contract/contract.algo.ts:73
+    // getEventDetails(): [string, uint64, string, uint64] {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    callsub getEventDetails
+    dig 3
+    len
+    itob
+    extract 6 2
+    uncover 4
+    concat
+    uncover 3
+    itob
+    dig 3
+    len
+    itob
+    extract 6 2
+    uncover 4
+    concat
+    uncover 3
+    itob
+    dig 3
+    len
+    pushint 20 // 20
+    +
+    pushbytes 0x0014
+    uncover 4
+    concat
+    swap
+    itob
+    extract 6 2
+    concat
+    swap
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    pushbytes 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+main_createEvent_route@4:
+    // smart_contracts/event_contract/contract.algo.ts:48-53
+    // createEvent(
+    //   name: string,
+    //   date: uint64,
+    //   location: string,
+    //   capacity: uint64
+    // ): void {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    assert // can only call when not creating
+    // smart_contracts/event_contract/contract.algo.ts:8
+    // export class EventContract extends Contract {
+    txna ApplicationArgs 1
+    extract 2 0
+    txna ApplicationArgs 2
+    btoi
+    txna ApplicationArgs 3
+    extract 2 0
+    txna ApplicationArgs 4
+    btoi
+    // smart_contracts/event_contract/contract.algo.ts:48-53
+    // createEvent(
+    //   name: string,
+    //   date: uint64,
+    //   location: string,
+    //   capacity: uint64
+    // ): void {
+    callsub createEvent
+    intc_1 // 1
+    return
+
+main_createApplication_route@3:
+    // smart_contracts/event_contract/contract.algo.ts:33
+    // createApplication(fee: uint64): void {
+    txn OnCompletion
+    !
+    assert // OnCompletion is not NoOp
+    txn ApplicationID
+    !
+    assert // can only call when creating
+    // smart_contracts/event_contract/contract.algo.ts:8
+    // export class EventContract extends Contract {
+    txna ApplicationArgs 1
+    btoi
+    // smart_contracts/event_contract/contract.algo.ts:33
+    // createApplication(fee: uint64): void {
+    callsub createApplication
+    intc_1 // 1
+    return
+
+
+// smart_contracts/event_contract/contract.algo.ts::EventContract.createApplication(fee: uint64) -> void:
+createApplication:
+    // smart_contracts/event_contract/contract.algo.ts:33
+    // createApplication(fee: uint64): void {
+    proto 1 0
+    // smart_contracts/event_contract/contract.algo.ts:10
+    // organizer = GlobalState<Account>();
+    bytec_1 // "organizer"
+    // smart_contracts/event_contract/contract.algo.ts:34
+    // this.organizer.value = Txn.sender;
+    txn Sender
+    app_global_put
+    // smart_contracts/event_contract/contract.algo.ts:13
+    // creationFee = GlobalState<uint64>();
+    pushbytes "creationFee"
+    // smart_contracts/event_contract/contract.algo.ts:35
+    // this.creationFee.value = fee;
+    frame_dig -1
+    app_global_put
+    // smart_contracts/event_contract/contract.algo.ts:16
+    // eventName = GlobalState<string>();
+    bytec_0 // "eventName"
+    // smart_contracts/event_contract/contract.algo.ts:36
+    // this.eventName.value = ""; // Explicitly set to empty to show no event exists yet
+    bytec_2 // ""
+    app_global_put
+    retsub
+
+
+// smart_contracts/event_contract/contract.algo.ts::EventContract.createEvent(name: bytes, date: uint64, location: bytes, capacity: uint64) -> void:
+createEvent:
+    // smart_contracts/event_contract/contract.algo.ts:48-53
+    // createEvent(
+    //   name: string,
+    //   date: uint64,
+    //   location: string,
+    //   capacity: uint64
+    // ): void {
+    proto 4 0
+    // smart_contracts/event_contract/contract.algo.ts:16
+    // eventName = GlobalState<string>();
+    intc_0 // 0
+    bytec_0 // "eventName"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/event_contract/contract.algo.ts:56
+    // assert(this.eventName.value === "", "An event has already been created for this contract");
+    bytec_2 // ""
+    ==
+    assert // An event has already been created for this contract
+    // smart_contracts/event_contract/contract.algo.ts:59
+    // assert(Txn.sender === this.organizer.value, "Only the organizer can create an event");
+    txn Sender
+    // smart_contracts/event_contract/contract.algo.ts:10
+    // organizer = GlobalState<Account>();
+    intc_0 // 0
+    bytec_1 // "organizer"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/event_contract/contract.algo.ts:59
+    // assert(Txn.sender === this.organizer.value, "Only the organizer can create an event");
+    ==
+    assert // Only the organizer can create an event
+    // smart_contracts/event_contract/contract.algo.ts:16
+    // eventName = GlobalState<string>();
+    bytec_0 // "eventName"
+    // smart_contracts/event_contract/contract.algo.ts:63
+    // this.eventName.value = name;
+    frame_dig -4
+    app_global_put
+    // smart_contracts/event_contract/contract.algo.ts:19
+    // eventDate = GlobalState<uint64>();
+    bytec_3 // "eventDate"
+    // smart_contracts/event_contract/contract.algo.ts:64
+    // this.eventDate.value = date;
+    frame_dig -3
+    app_global_put
+    // smart_contracts/event_contract/contract.algo.ts:22
+    // eventLocation = GlobalState<string>();
+    bytec 4 // "eventLocation"
+    // smart_contracts/event_contract/contract.algo.ts:65
+    // this.eventLocation.value = location;
+    frame_dig -2
+    app_global_put
+    // smart_contracts/event_contract/contract.algo.ts:25
+    // eventCapacity = GlobalState<uint64>();
+    bytec 5 // "eventCapacity"
+    // smart_contracts/event_contract/contract.algo.ts:66
+    // this.eventCapacity.value = capacity;
+    frame_dig -1
+    app_global_put
+    retsub
+
+
+// smart_contracts/event_contract/contract.algo.ts::EventContract.getEventDetails() -> bytes, uint64, bytes, uint64:
+getEventDetails:
+    // smart_contracts/event_contract/contract.algo.ts:16
+    // eventName = GlobalState<string>();
+    intc_0 // 0
+    bytec_0 // "eventName"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/event_contract/contract.algo.ts:19
+    // eventDate = GlobalState<uint64>();
+    intc_0 // 0
+    bytec_3 // "eventDate"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/event_contract/contract.algo.ts:22
+    // eventLocation = GlobalState<string>();
+    intc_0 // 0
+    bytec 4 // "eventLocation"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/event_contract/contract.algo.ts:25
+    // eventCapacity = GlobalState<uint64>();
+    intc_0 // 0
+    bytec 5 // "eventCapacity"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/event_contract/contract.algo.ts:74
+    // return [this.eventName.value, this.eventDate.value, this.eventLocation.value, this.eventCapacity.value];
+    retsub
+
+
+// smart_contracts/event_contract/contract.algo.ts::EventContract.deleteApplication() -> void:
+deleteApplication:
+    // smart_contracts/event_contract/contract.algo.ts:84
+    // assert(Txn.sender === this.organizer.value, "Only the organizer can delete this application");
+    txn Sender
+    // smart_contracts/event_contract/contract.algo.ts:10
+    // organizer = GlobalState<Account>();
+    intc_0 // 0
+    bytec_1 // "organizer"
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/event_contract/contract.algo.ts:84
+    // assert(Txn.sender === this.organizer.value, "Only the organizer can delete this application");
+    ==
+    assert // Only the organizer can delete this application
+    retsub
